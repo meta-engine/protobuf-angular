@@ -2,6 +2,20 @@
 
 All notable changes to `@metaengine/protobuf-angular` will be documented in this file.
 
+## [1.1.1] - 2026-06-25
+
+### Features
+
+- **`--service-decorator [scope]`** — emit Angular 22's `@Service()` decorator instead of `@Injectable` (root-provided singleton; auto-enables `inject()`, supersedes `--provided-in`). Pass `component-scoped` for `@Service({ autoProvided: false })`, registered manually in a component/route `providers` array. Generated code imports it as `NgService` to avoid name collisions. Requires Angular 22+.
+
+  ```bash
+  npx @metaengine/protobuf-angular service.proto ./src/app/api --service-decorator
+  ```
+
+### Changes
+
+- **`--custom-header` now generates a dedicated HTTP interceptor** — each header gets an `InjectionToken` attached via a generated `customHeadersInterceptor`, instead of an empty header slot in the base service. The token constant is a sanitized TypeScript identifier (e.g. `X-Tenant-ID` → `X_Tenant_ID`) while the raw header name stays the wire key, so the generated code compiles.
+
 ## [1.0.0] - 2026-05-28
 
 Initial public release.
