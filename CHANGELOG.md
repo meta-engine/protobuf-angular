@@ -2,6 +2,15 @@
 
 All notable changes to `@metaengine/protobuf-angular` will be documented in this file.
 
+## [1.1.2] - 2026-12-01
+
+Maintenance release. Updated package publishing metadata. No changes to the CLI or generated output.
+
+### Changes
+
+- The npm README links the package guide and shows how to pin the MetaEngine CLI in a project.
+- The package homepage points to the package guide on metaengine.eu.
+
 ## [1.1.1] - 2026-06-25
 
 ### Features
